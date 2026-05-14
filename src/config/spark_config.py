@@ -29,6 +29,10 @@ def get_spark_session(app_name: str) -> SparkSession:
         .config("spark.sql.shuffle.partitions", "4")
         # Desliga a UI web do Spark — desnecessária em ambiente de pipeline
         .config("spark.ui.enabled", "false")
+        # Usa algoritmo v2 do committer — evita rename de arquivos temporários
+        .config("spark.hadoop.mapreduce.fileoutputcommitter.algorithm.version", "2")
+        # Desativa execução especulativa — evita race condition nos arquivos temp
+        .config("spark.speculation", "false")
         .getOrCreate()
     )
 
