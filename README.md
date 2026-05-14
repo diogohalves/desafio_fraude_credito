@@ -92,9 +92,8 @@ cp .env.example .env
 ```
 
 **3. Coloque o CSV na pasta raw**
-```bash
-cp /caminho/do/df_fraud_credit.csv data/raw/
-```
+
+Baixe o arquivo `df_fraud_credit.csv` e coloque em `data/raw/`
 
 **4. Suba o ambiente**
 ```bash

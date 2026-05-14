@@ -54,7 +54,7 @@ def run_gold_top_addresses(**context):
 
 with DAG(
     dag_id='pipeline_fraude_credito',
-    start_date=datetime(2024, 1, 1),
+    start_date=datetime(2026, 1, 1),
     schedule_interval='@once',
     catchup=False,
     tags=['desafio', 'localiza'],
