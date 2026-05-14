@@ -40,6 +40,11 @@ services:
     <<: *airflow-common
     user: root
     command: bash -c "
+      mkdir -p /opt/airflow/data/raw &&
+      mkdir -p /opt/airflow/data/bronze &&
+      mkdir -p /opt/airflow/data/silver &&
+      mkdir -p /opt/airflow/data/gold &&
+      mkdir -p /opt/airflow/output &&
       chown -R airflow:root /opt/airflow/data &&
       chown -R airflow:root /opt/airflow/output &&
       airflow db migrate &&
