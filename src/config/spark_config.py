@@ -33,6 +33,9 @@ def get_spark_session(app_name: str) -> SparkSession:
         .config("spark.hadoop.mapreduce.fileoutputcommitter.algorithm.version", "2")
         # Desativa execução especulativa — evita race condition nos arquivos temp
         .config("spark.speculation", "false")
+        
+        .config("spark.sql.parquet.mergeSchema", "false")
+        .config("spark.hadoop.fs.file.impl", "org.apache.hadoop.fs.LocalFileSystem")
         .getOrCreate()
     )
 
