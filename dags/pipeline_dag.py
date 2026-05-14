@@ -1,6 +1,6 @@
 """
 pipeline_dag.py
----------------
+--------------
 DAG principal do pipeline de dados.
 Orquestra os scripts seguindo a arquitetura Medallion:
 
